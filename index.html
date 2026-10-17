@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Dasha Weisman Tattoo | קעקועים אשקלון</title>
+  <meta name="description" content="קעקוע עדין באשקלון. גללו בין העבודות וכתבו באינסטגרם." />
+  <meta name="theme-color" content="#070708" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --void: #070708;
+      --mist: #f2efe8;
+      --mist-dim: #c9c4b8; /* contrast improved for AA on dark bg */
+      --accent: #b8c4b0;
+      --focus: #ffffff;
+      --safe-b: env(safe-area-inset-bottom, 0px);
+      --safe-t: env(safe-area-inset-top, 0px);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--void);
+      color: var(--mist);
+      font-family: "Rubik", sans-serif;
+      overflow: hidden;
+      font-size: 100%;
+    }
+
+    :focus { outline: none; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 100;
+      padding: 0.75rem 1rem;
+      background: var(--mist);
+      color: var(--void);
+      font-weight: 600;
+      text-decoration: none;
+      transform: translateY(-120%);
+      transition: transform 0.2s ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .feed {
+      height: 100svh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+    }
+
+    .feed:focus-visible {
+      outline: none;
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.35);
+    }
+
+    .slide {
+      position: relative;
+      height: 100svh;
+      width: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .slide__media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .slide__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.04);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+      opacity: 0.92;
+    }
+
+    .slide.is-active .slide__media img {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .slide__shade {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(7, 7, 8, 0.45) 0%, transparent 28%, transparent 42%, rgba(7, 7, 8, 0.92) 100%),
+        radial-gradient(ellipse 80% 50% at 50% 100%, rgba(0, 0, 0, 0.5), transparent 60%);
+      pointer-events: none;
+    }
+
+    .slide__ui {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.25rem 1.25rem calc(6.5rem + var(--safe-b));
+      pointer-events: none;
+    }
+
+    .brand-block {
+      text-align: center;
+      margin-bottom: 1.25rem;
+      transform: translateY(18px);
+      opacity: 0;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+    }
+
+    .slide.is-active .brand-block {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .brand {
+      font-family: "Bellefair", serif;
+      font-size: clamp(2.8rem, 12vw, 4.8rem);
+      line-height: 0.95;
+      font-weight: 400;
+    }
+
+    .brand em {
+      display: block;
+      font-style: normal;
+      font-family: "Rubik", sans-serif;
+      font-size: 0.28em;
+      letter-spacing: 0.38em;
+      text-indent: 0.38em;
+      text-transform: uppercase;
+      color: var(--mist-dim);
+      margin-top: 0.75rem;
+    }
+
+    .headline {
+      font-family: "Bellefair", serif;
+      font-size: clamp(1.25rem, 3.6vw, 1.7rem);
+      margin: 1rem 0 0.5rem;
+    }
+
+    .lead {
+      font-weight: 400;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--mist-dim);
+      max-width: 28ch;
+      margin: 0 auto;
+    }
+
+    .caption {
+      max-width: min(92%, 420px);
+      transform: translateY(16px);
+      opacity: 0;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s, opacity 0.65s ease 0.08s;
+    }
+
+    .slide.is-active .caption {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .caption h2 {
+      font-family: "Bellefair", serif;
+      font-size: clamp(1.4rem, 4.5vw, 1.85rem);
+      font-weight: 400;
+      margin-bottom: 0.35rem;
+    }
+
+    .caption p {
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--mist-dim);
+    }
+
+    .ig-float {
+      position: fixed;
+      z-index: 30;
+      left: max(1rem, env(safe-area-inset-left, 0px));
+      bottom: calc(5.75rem + var(--safe-b));
+      width: 3.4rem;
+      height: 3.4rem;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--void);
+      background: var(--mist);
+      text-decoration: none;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      animation: floatPulse 2.8s ease-in-out infinite;
+      transition: transform 0.25s ease, background 0.25s ease, opacity 0.3s ease;
+    }
+
+    .ig-float svg {
+      width: 1.45rem;
+      height: 1.45rem;
+      pointer-events: none;
+    }
+
+    .ig-float:hover {
+      transform: scale(1.08) translateY(-2px);
+      background: #fff;
+      animation: none;
+    }
+
+    .ig-float.is-dim {
+      opacity: 0.4;
+    }
+
+    @keyframes floatPulse {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @media (min-width: 768px) {
+      .ig-float {
+        left: calc(50% - 215px + 1rem);
+      }
+    }
+
+    .progress {
+      position: fixed;
+      top: calc(0.65rem + var(--safe-t));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      gap: 0.3rem;
+      width: min(92vw, 420px);
+      pointer-events: none;
+    }
+
+    .progress span {
+      flex: 1;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(242, 239, 232, 0.28);
+      overflow: hidden;
+    }
+
+    .progress span i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--mist);
+      transition: width 0.35s ease;
+    }
+
+    .progress span.is-done i,
+    .progress span.is-current i { width: 100%; }
+
+    .hint {
+      position: fixed;
+      bottom: calc(2.85rem + var(--safe-b));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--mist-dim);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      animation: bob 1.8s ease-in-out infinite;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .hint.is-hidden { opacity: 0; }
+
+    .hint svg {
+      width: 1.1rem;
+      height: 1.1rem;
+      opacity: 0.9;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    .cta-bar {
+      position: fixed;
+      z-index: 20;
+      left: 50%;
+      bottom: calc(2.7rem + var(--safe-b));
+      transform: translateX(-50%);
+      width: min(92vw, 360px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .cta-bar.is-show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cta-bar a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 48px;
+      width: 100%;
+      border-radius: 999px;
+      background: var(--mist);
+      color: var(--void);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.02rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .cta-bar a svg { width: 1.2rem; height: 1.2rem; }
+
+    .slide--end .slide__media {
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 60%, rgba(143, 154, 138, 0.18), transparent 60%),
+        linear-gradient(180deg, #101114, #070708);
+    }
+
+    .end-center {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1.5rem calc(7rem + var(--safe-b));
+      text-align: center;
+    }
+
+    .end-center .brand-block { margin: 0; }
+
+    .nav-controls {
+      position: fixed;
+      z-index: 30;
+      right: max(0.75rem, env(safe-area-inset-right, 0px));
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    @media (min-width: 768px) {
+      .nav-controls {
+        right: calc(50% - 215px + 0.75rem);
+      }
+    }
+
+    .nav-controls button {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(242, 239, 232, 0.35);
+      background: rgba(7, 7, 8, 0.72);
+      color: var(--mist);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-controls button:hover {
+      background: rgba(242, 239, 232, 0.14);
+    }
+
+    .nav-controls button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .nav-controls svg {
+      width: 1.2rem;
+      height: 1.2rem;
+      pointer-events: none;
+    }
+
+    .legal {
+      position: fixed;
+      z-index: 25;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem 0.9rem;
+      padding: 0.4rem 0.75rem calc(0.35rem + var(--safe-b));
+      background: linear-gradient(180deg, transparent, rgba(7, 7, 8, 0.92) 40%);
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+
+    .legal a {
+      color: var(--mist-dim);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .legal a:hover { color: var(--mist); }
+
+    .legal span {
+      color: rgba(201, 196, 184, 0.7);
+    }
+
+    @media (min-width: 768px) {
+      .feed {
+        max-width: 430px;
+        margin: 0 auto;
+        border-inline: 1px solid rgba(242, 239, 232, 0.08);
+      }
+
+      body { background: #030304; }
+
+      .progress { width: min(92vw, 400px); }
+
+      .legal {
+        max-width: 430px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .feed { scroll-behavior: auto; }
+      .hint, .ig-float { animation: none; }
+      .slide__media img { transition: none; transform: none !important; }
+      .brand-block, .caption {
+        transition: none;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .progress span i { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#feed">דלג לתוכן העיקרי</a>
+
+  <div class="sr-only" id="slideStatus" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <div
+    class="progress"
+    id="progress"
+    role="progressbar"
+    aria-valuemin="1"
+    aria-valuemax="1"
+    aria-valuenow="1"
+    aria-label="מיקום בגלריה"
+  ></div>
+
+  <a
+    class="ig-float"
+    id="igFloat"
+    href="https://www.instagram.com/dasha.weisman.tattoo/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="יצירת קשר באינסטגרם, נפתח בחלון חדש"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  </a>
+
+  <div class="nav-controls" aria-label="ניווט בגלריה">
+    <button type="button" id="prevBtn" aria-label="שקופית קודמת">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+        <path d="M6 14l6-6 6 6" />
+      </svg>
+    </button>
+    <button type="button" id="nextBtn" aria-label="שקופית הבאה">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+        <path d="M6 10l6 6 6-6" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="hint" id="hint" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" focusable="false">
+      <path d="M12 5v14M6 13l6 6 6-6" />
+    </svg>
+    גללו
+  </div>
+
+  <div class="cta-bar" id="ctaBar">
+    <a
+      href="https://www.instagram.com/dasha.weisman.tattoo/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="דברו איתי באינסטגרם, נפתח בחלון חדש"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+      דברו איתי באינסטגרם
+    </a>
+  </div>
+
+  <main class="feed" id="feed" tabindex="0" aria-label="גלריית עבודות, גללו או השתמשו בכפתורי הניווט">
+    <section
+      class="slide slide--intro is-active"
+      data-slide
+      data-label="פתיחה: דאשה ויסמן טאטו אשקלון"
+      aria-roledescription="שקופית"
+      aria-label="פתיחה"
+    >
+      <div class="slide__media">
+        <img
+          src="work/01.jpg"
+          alt="קעקוע עדין בסגנון fine line — דוגמה מתוך תיק העבודות"
+          fetchpriority="high"
+          decoding="async"
+          width="1080"
+          height="1920"
+        />
+      </div>
+      <div class="slide__shade" aria-hidden="true"></div>
+      <div class="slide__ui">
+        <div class="brand-block">
+          <h1 class="brand">Dasha Weisman<em>Tattoo · Ashkelon</em></h1>
+          <p class="headline">קעקוע עדין, שנשאר יפה</p>
+          <p class="lead">אני באשקלון. אם בא לך משהו עדין — כתבי לי, ונראה מה מתאים.</p>
+          <p class="sr-only">השירות מיועד לבגירים בני 18 ומעלה. יצירת קשר באינסטגרם בלבד.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="workMount"></div>
+
+    <section
+      class="slide slide--end"
+      data-slide
+      data-label="סיום: המשיכו לאינסטגרם ליצירת קשר"
+      aria-roledescription="שקופית"
+      aria-label="יצירת קשר"
+    >
+      <div class="slide__media" aria-hidden="true"></div>
+      <div class="slide__shade" aria-hidden="true"></div>
+      <div class="end-center">
+        <div class="brand-block">
+          <h2 class="brand" style="font-size: clamp(2.2rem, 9vw, 3.4rem)">נמשיך באינסטגרם</h2>
+          <p class="lead" style="margin-top: 1rem">שם אפשר לראות עוד עבודות, סקיצות פנויות, ולכתוב לי בדיירקט.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="legal">
+    <a href="accessibility.html">הצהרת נגישות</a>
+    <a href="privacy.html">מדיניות פרטיות</a>
+    <span>18+</span>
+    <span>יצירת קשר באינסטגרם בלבד</span>
+  </footer>
+
+  <script>
+    const IG = "https://www.instagram.com/dasha.weisman.tattoo/";
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // החליפו את התמונות בתיקיית work בצילומים האמיתיים מהאינסטגרם.
+    const WORKS = [
+      {
+        src: "work/02.jpg",
+        title: "קטן, אבל נוכח",
+        text: "לפעמים מספיק סימן קטן כדי להרגיש שלם.",
+        alt: "קעקוע עדין קטן על העור — סגנון מינימליסטי"
+      },
+      {
+        src: "work/03.jpg",
+        title: "מהסקיצה ועד העור",
+        text: "בוחרים יחד — ורק אז מתחילים.",
+        alt: "קעקוע פרחוני עדין לאורך היד"
+      },
+      {
+        src: "work/04.jpg",
+        title: "מוחלם",
+        text: "ככה זה נראה אחרי שהעור נרגע.",
+        alt: "קעקוע מוחלם עם קווים נקיים"
+      },
+      {
+        src: "work/05.jpg",
+        title: "פרטים שאוהבים מקרוב",
+        text: "היופי נמצא בקווים הקטנים.",
+        alt: "פרט דקורטיבי עדין מקעקוע"
+      }
+    ];
+
+    const mount = document.getElementById("workMount");
+    mount.outerHTML = WORKS.map((work, i) => `
+      <section
+        class="slide"
+        data-slide
+        data-label="${work.title}"
+        aria-roledescription="שקופית"
+        aria-label="${work.title}"
+      >
+        <div class="slide__media">
+          <img
+            src="${work.src}"
+            alt="${work.alt}"
+            loading="lazy"
+            decoding="async"
+            width="1080"
+            height="1920"
+          />
+        </div>
+        <div class="slide__shade" aria-hidden="true"></div>
+        <div class="slide__ui">
+          <div class="caption">
+            <h2 id="work-title-${i}">${work.title}</h2>
+            <p>${work.text}</p>
+          </div>
+        </div>
+      </section>
+    `).join("");
+
+    const feed = document.getElementById("feed");
+    const slides = () => [...feed.querySelectorAll("[data-slide]")];
+    const progress = document.getElementById("progress");
+    const hint = document.getElementById("hint");
+    const ctaBar = document.getElementById("ctaBar");
+    const igFloat = document.getElementById("igFloat");
+    const statusEl = document.getElementById("slideStatus");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    let currentIndex = 0;
+
+    progress.innerHTML = slides().map(() => "<span><i></i></span>").join("");
+    const bars = () => [...progress.querySelectorAll("span")];
+    progress.setAttribute("aria-valuemax", String(slides().length));
+
+    function goTo(index) {
+      const list = slides();
+      const next = Math.max(0, Math.min(index, list.length - 1));
+      list[next]?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+
+    function setActive(index) {
+      const list = slides();
+      const last = list.length - 1;
+      currentIndex = index;
+
+      list.forEach((slide, i) => {
+        const active = i === index;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", active ? "false" : "true");
+      });
+
+      bars().forEach((bar, i) => {
+        bar.classList.toggle("is-done", i < index);
+        bar.classList.toggle("is-current", i === index);
+      });
+
+      progress.setAttribute("aria-valuenow", String(index + 1));
+      hint.classList.toggle("is-hidden", index > 0);
+      ctaBar.classList.toggle("is-show", index === last);
+      igFloat.classList.toggle("is-dim", index === last);
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === last;
+
+      const label = list[index]?.dataset.label || `שקופית ${index + 1}`;
+      statusEl.textContent = `${label}. ${index + 1} מתוך ${list.length}`;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const list = slides();
+          const index = list.indexOf(entry.target);
+          if (index >= 0) setActive(index);
+        });
+      },
+      { root: feed, threshold: 0.65 }
+    );
+
+    slides().forEach((slide) => observer.observe(slide));
+    setActive(0);
+
+    prevBtn.addEventListener("click", () => goTo(currentIndex - 1));
+    nextBtn.addEventListener("click", () => goTo(currentIndex + 1));
+
+    feed.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
+        e.preventDefault();
+        goTo(currentIndex + 1);
+      }
+      if (e.key === "ArrowUp" || e.key === "PageUp") {
+        e.preventDefault();
+        goTo(currentIndex - 1);
+      }
+      if (e.key === "Home") {
+        e.preventDefault();
+        goTo(0);
+      }
+      if (e.key === "End") {
+        e.preventDefault();
+        goTo(slides().length - 1);
+      }
+    });
+  </script>
+</body>
+</html>
